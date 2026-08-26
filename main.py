@@ -1,31 +1,31 @@
 def invested_money():
 
-    buying_price = int(input("Buy price:"))
-    shares = int(input("Shares:"))
+    buying_price = float(input("Buy price:"))
+    shares = float(input("Shares:"))
+    
 
     invested = shares * buying_price
     return invested, shares
     
 invested, shares = invested_money()
 
+selling_price = float(input("Selling price:"))
 
-def calculate_profit(invested, shares):
-
-    selling_price = int(input("Sell price:"))
+def calculate_profit(invested, shares, selling_price):
 
     amount = selling_price * shares 
     profit = amount - invested
 
     if profit > 0:
-        print("Profit")
+        result = "Profit"
     elif profit < 0:
-        print("Loss")
+        result = "Loss"
     else:
-        print("Break-even")
+        result = "Break even"
 
-    return profit
+    return profit, result
 
-profit = calculate_profit(invested , shares)
+profit, result = calculate_profit(invested , shares, selling_price)
 
 def return_percentage(profit, invested):
      
@@ -40,6 +40,7 @@ def return_percentage(profit, invested):
 
 percentage = return_percentage(profit, invested)
     
-print("Invested:", invested)
-print("Profit:", profit)
-print("Return %:", percentage)
+print("Result:", result)
+print("Invested:", round(invested,2))
+print("Profit:", round(profit,2))
+print("Return %:", round(percentage,2))
